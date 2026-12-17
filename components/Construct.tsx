@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Picture, type Shape, source } from "@/components/Picture";
+import { Picture, type Shape } from "@/components/Picture";
 import { attach, engrave, type View } from "@/lib/engrave";
 import { calm, glide, gsap, leave, settle, useGSAP } from "@/lib/motion";
 
@@ -108,7 +108,7 @@ export function Construct({
       const box = root.current;
       let canvas = box?.querySelector("canvas");
       const hatch = box?.querySelector<HTMLElement>(".construct-hatch");
-      const photo = box?.querySelector<HTMLElement>(".construct-photo");
+      const photo = box?.querySelector<HTMLImageElement>(".construct-photo");
       if (!box || !canvas || !hatch || !photo) return;
       const precise = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       const release = lens && drawing && precise ? magnify(box) : null;
@@ -118,9 +118,12 @@ export function Construct({
       }
       const shade = { value: 0 };
       let view: View | null = null;
+      let decoded = false;
       const paint = () => {
         view?.draw(shade.value);
-        box.dataset.state = shade.value >= 1 ? "built" : "drawn";
+        const settled = decoded || box.dataset.gl === "off";
+        const state = shade.value >= 1 && settled ? "built" : "drawn";
+        if (box.dataset.state !== state) box.dataset.state = state;
         if (box.dataset.gl === "off") photo.style.clipPath = `inset(${(1 - shade.value) * 100}% 0% 0% 0%)`;
       };
       const timeline = gsap.timeline({ paused: true, defaults: { ease: "none" }, onUpdate: paint });
@@ -150,12 +153,17 @@ export function Construct({
       const watcher = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting && !view && canvas) {
-            view = engrave(canvas, source(name), palette);
+            view = engrave(canvas, photo, palette);
             if (!view) box.dataset.gl = "off";
-            else view.ready.then(paint);
+            else
+              view.ready.then(() => {
+                decoded = true;
+                paint();
+              });
           } else if (!entry.isIntersecting && view && canvas) {
             view.destroy();
             view = null;
+            decoded = false;
             const fresh = canvas.cloneNode() as HTMLCanvasElement;
             canvas.replaceWith(fresh);
             canvas = fresh;

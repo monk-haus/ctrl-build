@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Drawn } from "@/components/Drawn";
-import { Picture, source } from "@/components/Picture";
+import { Picture } from "@/components/Picture";
 import { engrave, type View } from "@/lib/engrave";
 import { calm, even, gsap, settle, useGSAP } from "@/lib/motion";
 import { arriving } from "@/lib/transition";
@@ -85,7 +85,7 @@ export function Opening({ title, meta, name, alt, plan, drawing, dark }: Props) 
       const section = root.current;
       const stage = section?.querySelector<HTMLElement>(".opening-stage");
       const holder = section?.querySelector<HTMLElement>(".opening-canvas");
-      const photo = section?.querySelector<HTMLElement>(".opening-photo");
+      const photo = section?.querySelector<HTMLImageElement>(".opening-photo");
       const counter = section?.querySelector<HTMLElement>(".opening-count");
       const word = section?.querySelector<HTMLElement>(".opening-title .drawn");
       if (!section || !stage || !holder || !photo || !counter || !word) return;
@@ -99,15 +99,21 @@ export function Opening({ title, meta, name, alt, plan, drawing, dark }: Props) 
       }
       const canvas = document.createElement("canvas");
       holder.append(canvas);
-      const view: View | null = engrave(canvas, source(name, "large"), palette);
+      const view: View | null = engrave(canvas, photo, palette);
+      let decoded = false;
       const paint = () => {
         view?.draw(state.build, state.cover);
-        const built = state.build >= 1;
-        stage.dataset.state = built ? "built" : "drawn";
+        const built = state.build >= 1 && (decoded || !view);
+        const next = built ? "built" : "drawn";
+        if (stage.dataset.state !== next) stage.dataset.state = next;
         if (!view) photo.style.clipPath = `inset(${(1 - state.build) * 100}% 0% 0% 0%)`;
       };
       if (!view) stage.dataset.gl = "off";
-      else view.ready.then(paint);
+      else
+        view.ready.then(() => {
+          decoded = true;
+          paint();
+        });
       paint();
       const touch = brush(stage);
       const tick = () => {

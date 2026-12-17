@@ -71,7 +71,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return shader;
 }
 
-export function engrave(canvas: HTMLCanvasElement, source: string, palette: Palette): View | null {
+export function engrave(canvas: HTMLCanvasElement, source: HTMLImageElement, palette: Palette): View | null {
   const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   if (!gl) return null;
 
@@ -149,26 +149,29 @@ export function engrave(canvas: HTMLCanvasElement, source: string, palette: Pale
     draw(last, level);
   };
 
-  const ready = new Promise<void>((resolve) => {
-    const image = new Image();
-    image.decoding = "async";
-    image.onload = () => {
-      aspect = image.naturalWidth / image.naturalHeight;
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      loaded = true;
-      fit();
-      draw(last);
-      resolve();
-    };
-    image.src = source;
-  });
+  let gone = false;
+  const upload = () => {
+    if (gone) return;
+    aspect = source.naturalWidth / source.naturalHeight;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    loaded = true;
+    fit();
+    draw(last);
+  };
+
+  const ready = source
+    .decode()
+    .catch(() => undefined)
+    .then(() => {
+      if (source.naturalWidth) upload();
+    });
 
   return {
     ready,
@@ -179,6 +182,7 @@ export function engrave(canvas: HTMLCanvasElement, source: string, palette: Pale
       draw(last);
     },
     destroy: () => {
+      gone = true;
       gl.deleteTexture(texture);
       gl.deleteTexture(touch);
       gl.deleteBuffer(buffer);

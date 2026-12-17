@@ -9,7 +9,7 @@ type Props = {
   className?: string;
 };
 
-export function source(name: string, size: "small" | "large" = "small") {
+function source(name: string, size: "small" | "large" = "small") {
   return `/images/renders/${name}-${size}.webp`;
 }
 
