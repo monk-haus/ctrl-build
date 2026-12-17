@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { Opening } from "@/components/Opening";
 import { drawing } from "@/lib/drawings";
+import { page } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = page({
   title: "Contact",
-  description: "Write to Ctrl Build about a new project, a visit to the studio or a role.",
-};
+  description:
+    "Write to Ctrl Build about a new project, a visit to the studio in Paris or joining the team. We reply to every letter within a week.",
+  path: "/contact",
+  image: "contact",
+  alt: "Sennhof Baths by Ctrl Build, a stone hall lit through slots in the roof",
+});
 
 const notes = [
   { title: "Studio", text: "12 rue des Arquebusiers, 75003 Paris. +33 1 84 60 21 90. Visits by appointment." },

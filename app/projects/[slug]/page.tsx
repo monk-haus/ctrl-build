@@ -5,8 +5,10 @@ import { Drawn } from "@/components/Drawn";
 import { Next } from "@/components/Next";
 import { Opening } from "@/components/Opening";
 import { Plot } from "@/components/Plot";
+import { Schema } from "@/components/Schema";
 import { drawing, plan, section } from "@/lib/drawings";
-import { findProject, nextProject, type Picture, projects } from "@/lib/projects";
+import { findProject, nextProject, type Picture, type Project, projects } from "@/lib/projects";
+import { address, page, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -18,10 +20,49 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = findProject(slug);
   if (!project) return {};
-  return {
+  return page({
     title: project.name,
-    description: project.summary,
-    openGraph: { images: [`/images/renders/${project.cover.name}-large.webp`] },
+    description: describe(project),
+    path: `/projects/${project.slug}`,
+    image: project.slug,
+    alt: project.cover.alt,
+  });
+}
+
+function describe(project: Project) {
+  return `${project.summary} A ${project.type.toLowerCase()} in ${project.place}, ${project.country}, by Ctrl Build, ${project.year}.`;
+}
+
+function schema(project: Project) {
+  const url = address(`/projects/${project.slug}`);
+  return {
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name: project.name,
+        url,
+        description: describe(project),
+        genre: "Architecture",
+        dateCreated: project.year,
+        creator: { "@id": `${site.url}/#studio` },
+        locationCreated: {
+          "@type": "Place",
+          name: `${project.place}, ${project.country}`,
+          address: { "@type": "PostalAddress", addressLocality: project.place, addressRegion: project.country },
+        },
+        material: project.materials.map((material) => material.name),
+        image: [project.cover, ...project.pictures].map((picture) => `${site.url}/images/renders/${picture.name}-large.webp`),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: address("/") },
+          { "@type": "ListItem", position: 2, name: "Projects", item: address("/projects") },
+          { "@type": "ListItem", position: 3, name: project.name, item: url },
+        ],
+      },
+    ],
   };
 }
 
@@ -68,6 +109,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <article className="project">
+      <Schema data={schema(project)} />
       <Opening
         title={project.name}
         meta={[`${project.place}, ${project.country}`, `${project.type}, ${project.year}`]}

@@ -71,6 +71,12 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return shader;
 }
 
+function anchor(image: HTMLImageElement) {
+  const parts = getComputedStyle(image).objectPosition.split(" ");
+  const read = (part: string | undefined) => (part?.endsWith("%") ? parseFloat(part) / 100 : 0.5);
+  return [read(parts[0]), read(parts[1])];
+}
+
 export function engrave(canvas: HTMLCanvasElement, source: HTMLImageElement, palette: Palette): View | null {
   const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
   if (!gl) return null;
@@ -122,12 +128,13 @@ export function engrave(canvas: HTMLCanvasElement, source: HTMLImageElement, pal
     gl.uniform2f(uniform("resolution"), width, height);
     gl.uniform1f(uniform("pitch"), Math.max(4, Math.round(6.5 * ratio)));
     const frame = width / height;
+    const [across, down] = anchor(source);
     if (frame > aspect) {
       gl.uniform2f(uniform("scale"), 1, aspect / frame);
-      gl.uniform2f(uniform("offset"), 0, (1 - aspect / frame) / 2);
+      gl.uniform2f(uniform("offset"), 0, (1 - aspect / frame) * (1 - down));
     } else {
       gl.uniform2f(uniform("scale"), frame / aspect, 1);
-      gl.uniform2f(uniform("offset"), (1 - frame / aspect) / 2, 0);
+      gl.uniform2f(uniform("offset"), (1 - frame / aspect) * across, 0);
     }
   };
 

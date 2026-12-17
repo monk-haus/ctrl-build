@@ -49,6 +49,9 @@ export function Header() {
         end: "max",
         onUpdate: (self) => {
           if (!calm()) gsap.set(mark, { "--open": 0.12 + self.progress * 0.88 });
+          const bar = root.current?.querySelector<HTMLElement>(".header");
+          const away = self.direction === 1 && self.scroll() > 160;
+          if (bar && bar.hasAttribute("data-away") !== away) bar.toggleAttribute("data-away", away);
         },
       });
       gsap.set(mark, { "--open": 0.12 });
@@ -143,7 +146,7 @@ export function Header() {
           <span className="toggle-line" />
         </button>
       </header>
-      <div id="menu" className="menu" inert={!open}>
+      <div id="menu" className="menu" inert={!open} data-lenis-prevent="">
         <nav className="menu-main" aria-label="Main">
           {links.map((link) => (
             <Link
@@ -159,7 +162,7 @@ export function Header() {
           ))}
         </nav>
         <div className="menu-side">
-          <h2 className="menu-heading">Projects</h2>
+          <p className="menu-heading">Projects</p>
           <ul>
             {projects.map((project) => (
               <li key={project.slug}>

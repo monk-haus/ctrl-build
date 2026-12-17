@@ -9,6 +9,14 @@ type Props = {
   className?: string;
 };
 
+const focus: Record<string, string> = {
+  "alba-hero": "90% 50%",
+  "vavin-wide": "45% 50%",
+  "marren-hero": "50% 50%",
+  "sennhof-hero": "62% 50%",
+  "atelier-wide": "35% 50%",
+};
+
 function source(name: string, size: "small" | "large" = "small") {
   return `/images/renders/${name}-${size}.webp`;
 }
@@ -28,6 +36,7 @@ export function Picture({ name, alt, shape = "frame", sizes = "100vw", eager = f
       fetchPriority={eager ? "high" : "auto"}
       decoding="async"
       draggable={false}
+      style={focus[name] ? { objectPosition: focus[name] } : undefined}
     />
   );
 }

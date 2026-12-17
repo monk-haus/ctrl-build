@@ -4,11 +4,16 @@ import { Drawn } from "@/components/Drawn";
 import { Opening } from "@/components/Opening";
 import { Statement } from "@/components/Statement";
 import { drawing } from "@/lib/drawings";
+import { page } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = page({
   title: "Studio",
-  description: "Ctrl Build is an architecture and interiors studio of eleven people in Paris.",
-};
+  description:
+    "Inside Ctrl Build, a concept architecture studio of eleven people in Paris: one long table, models in card and timber, and what we believe.",
+  path: "/studio",
+  image: "studio",
+  alt: "The Ctrl Build atelier, with one long table of card and timber models",
+});
 
 const beliefs = [
   {

@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Drawn } from "@/components/Drawn";
+import { page } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = page({
   title: "Credits",
-  description: "Who made the Ctrl Build site, and how.",
-};
+  description:
+    "How the Ctrl Build site was made: designed and built by Department of Minor Detail, with every image, drawing and sample rendered in Blender.",
+  path: "/credits",
+  image: "home",
+  alt: "Casa Alba, a travertine house by Ctrl Build, with a pool that runs out to the sea",
+});
 
 const credits = [
   { term: "Concept", text: "Ctrl Build is an imagined practice. Its studio, people and four buildings do not exist." },

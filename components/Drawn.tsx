@@ -38,9 +38,7 @@ export function Drawn({ text, mode = "scroll", delay = 0, start = "top 92%", end
   return (
     <span ref={root} className={`drawn ${className ?? ""}`} data-mode={mode}>
       <span className="drawn-line">{text}</span>
-      <span className="drawn-fill" aria-hidden="true">
-        {text}
-      </span>
+      <span className="drawn-fill" aria-hidden="true" data-text={text} />
     </span>
   );
 }

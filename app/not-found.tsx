@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Drawn } from "@/components/Drawn";
 import { Plot } from "@/components/Plot";
 import { plan } from "@/lib/drawings";
+
+export const metadata: Metadata = {
+  title: "Not found",
+  description: "This page was drawn once and never built.",
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   const sheet = plan("vavin-plan");
