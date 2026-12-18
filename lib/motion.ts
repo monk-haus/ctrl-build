@@ -16,4 +16,8 @@ export function calm() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+export function landing(element: Element) {
+  return () => (element.getBoundingClientRect().height > window.innerHeight * 0.92 ? "top 4%" : "bottom 104%");
+}
+
 export { gsap, ScrollTrigger, useGSAP };

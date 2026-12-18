@@ -437,6 +437,22 @@ a:focus-visible .drawn[data-mode="hover"],
   height: 100%;
 }
 
+.construct-line,
+.opening-line {
+  container-type: size;
+  overflow: hidden;
+}
+
+.construct-line svg,
+.opening-line svg {
+  position: absolute;
+  max-width: none;
+  width: max(100cqw, 100cqh * var(--ratio, 1.7778));
+  height: max(100cqh, 100cqw / var(--ratio, 1.7778));
+  left: calc((100cqw - max(100cqw, 100cqh * var(--ratio, 1.7778))) * var(--across, 0.5));
+  top: calc((100cqh - max(100cqh, 100cqw / var(--ratio, 1.7778))) * var(--down, 0.5));
+}
+
 .sketch path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;

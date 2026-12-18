@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { calm, gsap, useGSAP } from "@/lib/motion";
+import { calm, gsap, landing, useGSAP } from "@/lib/motion";
 
 export function Plot({ svg, className }: { svg: string; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -21,7 +21,7 @@ export function Plot({ svg, className }: { svg: string; className?: string }) {
           strokeDashoffset: 0,
           ease: "none",
           stagger: { amount: 0.6 },
-          scrollTrigger: { trigger: root.current, start: "top 80%", end: "bottom 70%", scrub: 0.7 },
+          scrollTrigger: { trigger: root.current, start: "top bottom", end: landing(root.current), scrub: 0.4 },
         },
       );
     },

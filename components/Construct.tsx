@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { Picture, type Shape } from "@/components/Picture";
 import { attach, engrave, type View } from "@/lib/engrave";
-import { calm, glide, gsap, leave, settle, useGSAP } from "@/lib/motion";
+import { calm, glide, gsap, landing, leave, settle, useGSAP } from "@/lib/motion";
 
 type Mode = "scroll" | "intro" | "driven";
 
@@ -95,8 +95,8 @@ export function Construct({
   plan,
   drawing,
   mode = "scroll",
-  start = "top 90%",
-  end = "center 45%",
+  start = "top bottom",
+  end,
   duration = 3.2,
   className,
   lens = false,
@@ -176,7 +176,7 @@ export function Construct({
       observer.observe(box);
 
       if (mode === "scroll") {
-        gsap.to(timeline, { progress: 1, ease: "none", scrollTrigger: { trigger: box, start, end, scrub: 0.7 } });
+        gsap.to(timeline, { progress: 1, ease: "none", scrollTrigger: { trigger: box, start, end: end ?? landing(box), scrub: 0.4 } });
       }
       if (mode === "intro") {
         gsap.to(timeline, { progress: 1, duration, ease: glide, delay: 0.2 });

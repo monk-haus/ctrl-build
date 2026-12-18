@@ -37,8 +37,6 @@ export default function Home() {
           alt="The studio workshop, a long oak table of white card models under north light"
           shape="wide"
           drawing={drawing("atelier-wide")}
-          start="top 85%"
-          end="center 40%"
           className="atelier-picture"
         />
         <div className="atelier-text">

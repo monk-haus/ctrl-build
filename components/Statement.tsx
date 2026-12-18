@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Construct } from "@/components/Construct";
 import { Drawn } from "@/components/Drawn";
 import { reveal } from "@/lib/engrave";
-import { calm, gsap, useGSAP } from "@/lib/motion";
+import { calm, gsap, landing, useGSAP } from "@/lib/motion";
 
 type Props = {
   text: string;
@@ -33,7 +33,12 @@ export function Statement({ text, note, name, alt }: Props) {
         scrollTrigger: { trigger: scope, start: "top 90%", end: "center 60%", scrub: 0.7 },
       });
       timeline.fromTo(words, { "--fill": 0 }, { "--fill": 1, duration: 0.12, stagger: 0.88 / words.length }, 0);
-      timeline.to(drive, { value: 1, duration: 1, onUpdate: () => reveal(construct, drive.value) }, 0);
+      gsap.to(drive, {
+        value: 1,
+        ease: "none",
+        onUpdate: () => reveal(construct, drive.value),
+        scrollTrigger: { trigger: construct, start: "top bottom", end: landing(construct), scrub: 0.4 },
+      });
     },
     { scope: root },
   );

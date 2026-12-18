@@ -6,7 +6,7 @@ import { Construct } from "@/components/Construct";
 import { Drawn } from "@/components/Drawn";
 import type { Work } from "@/components/Works";
 import { reveal } from "@/lib/engrave";
-import { calm, gsap, settle, useGSAP } from "@/lib/motion";
+import { calm, gsap, landing, settle, useGSAP } from "@/lib/motion";
 
 export function Index({ works }: { works: Work[] }) {
   const root = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export function Index({ works }: { works: Work[] }) {
             value: 1,
             ease: "none",
             onUpdate: () => reveal(frame, drive.value),
-            scrollTrigger: { trigger: frame, start: "top 85%", end: "bottom 45%", scrub: 0.7 },
+            scrollTrigger: { trigger: frame, start: "top bottom", end: landing(frame), scrub: 0.4 },
           });
         });
       });

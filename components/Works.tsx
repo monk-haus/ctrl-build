@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Construct } from "@/components/Construct";
 import { Drawn } from "@/components/Drawn";
 import { reveal } from "@/lib/engrave";
-import { calm, gsap, useGSAP } from "@/lib/motion";
+import { calm, gsap, landing, useGSAP } from "@/lib/motion";
 
 export type Work = {
   slug: string;
@@ -69,11 +69,12 @@ export function Works({ works }: { works: Work[] }) {
       media.add("(max-width: 900px)", () => {
         frames.forEach((frame, index) => {
           const drive = { value: 0 };
+          const picture = constructs[index] ?? frame;
           gsap.to(drive, {
             value: 1,
             ease: "none",
-            onUpdate: () => reveal(constructs[index], drive.value),
-            scrollTrigger: { trigger: frame, start: "top 85%", end: "bottom 40%", scrub: 0.7 },
+            onUpdate: () => reveal(picture, drive.value),
+            scrollTrigger: { trigger: picture, start: "top bottom", end: landing(picture), scrub: 0.4 },
           });
           gsap.fromTo(
             names[index],

@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Construct } from "@/components/Construct";
 import { Drawn } from "@/components/Drawn";
 import { reveal } from "@/lib/engrave";
-import { calm, gsap, settle, useGSAP } from "@/lib/motion";
+import { calm, gsap, landing, settle, useGSAP } from "@/lib/motion";
 
 type Props = {
   href: string;
@@ -45,7 +45,7 @@ export function Next({ href, label, title, detail, name, alt }: Props) {
         };
       });
       media.add("(hover: none), (max-width: 900px)", () => {
-        gsap.to(drive, { value: 1, ease: "none", onUpdate: draw, scrollTrigger: { trigger: link, start: "top 75%", end: "bottom 85%", scrub: 0.7 } });
+        gsap.to(drive, { value: 1, ease: "none", onUpdate: draw, scrollTrigger: { trigger: construct, start: "top bottom", end: landing(construct), scrub: 0.4 } });
       });
       return () => media.revert();
     },

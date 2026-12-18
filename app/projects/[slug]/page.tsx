@@ -166,8 +166,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 alt={`A sample of ${material.name.toLowerCase()} on the drawing table`}
                 shape="tall"
                 sizes="(min-width: 900px) 30vw, 100vw"
-                start={`top ${92 - index * 8}%`}
-                end={`center ${58 - index * 8}%`}
+                start={`top ${100 - index * 4}%`}
               />
               <p>{material.name}</p>
               <p>{material.note}</p>
