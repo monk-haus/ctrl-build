@@ -74,7 +74,7 @@ export function Works({ works }: { works: Work[] }) {
             value: 1,
             ease: "none",
             onUpdate: () => reveal(picture, drive.value),
-            scrollTrigger: { trigger: picture, start: "top bottom", end: landing(picture), scrub: 0.4 },
+            scrollTrigger: { trigger: picture, start: "top 80%", end: landing(picture), scrub: 0.4 },
           });
           gsap.fromTo(
             names[index],

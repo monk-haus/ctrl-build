@@ -95,7 +95,7 @@ export function Construct({
   plan,
   drawing,
   mode = "scroll",
-  start = "top bottom",
+  start = "top 80%",
   end,
   duration = 3.2,
   className,

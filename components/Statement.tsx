@@ -37,7 +37,7 @@ export function Statement({ text, note, name, alt }: Props) {
         value: 1,
         ease: "none",
         onUpdate: () => reveal(construct, drive.value),
-        scrollTrigger: { trigger: construct, start: "top bottom", end: landing(construct), scrub: 0.4 },
+        scrollTrigger: { trigger: construct, start: "top 80%", end: landing(construct), scrub: 0.4 },
       });
     },
     { scope: root },

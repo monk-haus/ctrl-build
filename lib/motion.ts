@@ -17,7 +17,7 @@ export function calm() {
 }
 
 export function landing(element: Element) {
-  return () => (element.getBoundingClientRect().height > window.innerHeight * 0.92 ? "top 4%" : "bottom 104%");
+  return () => (element.getBoundingClientRect().height > window.innerHeight * 0.92 ? "top 4%" : "center 58%");
 }
 
 export { gsap, ScrollTrigger, useGSAP };

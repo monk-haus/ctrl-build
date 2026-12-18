@@ -56,7 +56,7 @@ export function Index({ works }: { works: Work[] }) {
             value: 1,
             ease: "none",
             onUpdate: () => reveal(frame, drive.value),
-            scrollTrigger: { trigger: frame, start: "top bottom", end: landing(frame), scrub: 0.4 },
+            scrollTrigger: { trigger: frame, start: "top 80%", end: landing(frame), scrub: 0.4 },
           });
         });
       });

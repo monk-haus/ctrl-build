@@ -21,7 +21,7 @@ export function Plot({ svg, className }: { svg: string; className?: string }) {
           strokeDashoffset: 0,
           ease: "none",
           stagger: { amount: 0.6 },
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: landing(root.current), scrub: 0.4 },
+          scrollTrigger: { trigger: root.current, start: "top 80%", end: landing(root.current), scrub: 0.4 },
         },
       );
     },

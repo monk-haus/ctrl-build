@@ -45,7 +45,7 @@ export function Next({ href, label, title, detail, name, alt }: Props) {
         };
       });
       media.add("(hover: none), (max-width: 900px)", () => {
-        gsap.to(drive, { value: 1, ease: "none", onUpdate: draw, scrollTrigger: { trigger: construct, start: "top bottom", end: landing(construct), scrub: 0.4 } });
+        gsap.to(drive, { value: 1, ease: "none", onUpdate: draw, scrollTrigger: { trigger: construct, start: "top 80%", end: landing(construct), scrub: 0.4 } });
       });
       return () => media.revert();
     },
